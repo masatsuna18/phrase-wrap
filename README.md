@@ -38,15 +38,26 @@ BudouXは日本語専用の軽量版（約11KB）のため、ページのパフ�
 
 GitHubの「Code」→「Download ZIP」から、必要なファイル一式をまとめてダウンロードできます。
 
-## 導入手順（WordPress）
+## 導入手順
 
 ### 1. ファイルのコピー
 
-`css/`と`js/`を有効化中のテーマ（子テーマを使う場合は子テーマ）の直下にコピーします。
+`css/`と`js/`をサイト内（WordPressの場合はテーマ直下）にコピーします。
 
 `js/vendor/`の3ファイルは、BudouXのライセンス（Apache License 2.0）の再配布条件を満たすため、必ずセットで扱ってください。
 
 ### 2. JSの読み込み
+
+#### HTMLの場合
+
+各ページの`</body>`の直前に追記します。`src`はコピーした場所に合わせて変更してください。
+
+```html
+<script src="js/vendor/budoux-ja.js"></script>
+<script src="js/phrase-wrap.js"></script>
+```
+
+#### WordPressの場合
 
 本リポジトリの`functions.php`の内容を、テーマの`functions.php`に追記します。
 
@@ -59,7 +70,7 @@ add_action('wp_enqueue_scripts', function () {
 
 ### 3. CSSの追加
 
-`css/phrase-wrap.css`の内容を、テーマのCSS / SCSSに書き写します。
+`css/phrase-wrap.css`の内容を、サイトのCSS / SCSSに書き写します。
 
 ```css
 /* ## 文字列の折り返し制御 */
